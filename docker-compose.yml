@@ -1,0 +1,19 @@
+services:
+  enterprise-connector:
+    build: .
+    image: enterprise-connector-mcp:latest
+    # MCP over stdio: keep stdin open so a client can attach with `docker compose run`
+    stdin_open: true
+    volumes:
+      # Persist the SQLite DB (audit_logs + approval_queue) outside the container
+      - connector-data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  connector-data:
